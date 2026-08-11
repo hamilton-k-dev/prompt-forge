@@ -1,0 +1,1 @@
+{"text":"{\"score\": 1, \"reason\": \"L'arête worker→s3 est explicitement étiquetée « lit les fichiers », ce qui rend la direction cohérente comme lecture initiée par le worker.\"}","ms":5841}

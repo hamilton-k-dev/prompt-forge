@@ -1,0 +1,1 @@
+{"text":"{\"score\":1,\"reason\":\"Edges are front→api ('requêtes') and api→pg ('écrit'), exactly the required directions with no reversed edges.\"}","ms":7082}

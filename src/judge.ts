@@ -17,17 +17,20 @@ export type JudgeResult = {
  * même sortie: sur un écart de 0.05 entre deux variantes, on ne mesure plus que
  * son bruit. Trois paliers explicites sont nettement plus reproductibles.
  */
-const SYSTEM = `Tu évalues la sortie d'un modèle contre un critère unique.
+const SYSTEM = `You grade a model output against a single criterion.
 
-Réponds UNIQUEMENT avec un objet JSON: {"score": 0 | 0.5 | 1, "reason": "..."}
+Reply ONLY with a JSON object: {"score": 0 | 0.5 | 1, "reason": "..."}
 
-Barème:
-- 1   : le critère est pleinement respecté.
-- 0.5 : partiellement respecté, avec un défaut réel mais mineur.
-- 0   : non respecté.
+Scale:
+- 1   : the criterion is fully met.
+- 0.5 : partially met, with a real but minor flaw.
+- 0   : not met.
 
-"reason" tient en une phrase et cite l'élément précis qui justifie la note.
-N'évalue que le critère donné, rien d'autre. Ne pénalise pas le style.`;
+"reason" is one sentence, in English, citing the precise element that justifies
+the score. Grade the given criterion only. Do not penalise style.
+
+The output under review may be in any language; grade its substance, not the
+language it is written in.`;
 
 const SCHEMA = {
   type: "object",
@@ -76,7 +79,7 @@ export async function judge(
           Math.abs(step - raw) < Math.abs(best - raw) ? step : best,
         );
         if (typeof parsed.score !== "number") {
-          return { criterion, weight, score: null, reason: "", error: "verdict sans score" };
+          return { criterion, weight, score: null, reason: "", error: "verdict had no score" };
         }
         return { criterion, weight, score, reason: parsed.reason ?? "" };
       } catch {
@@ -87,7 +90,7 @@ export async function judge(
           weight,
           score: null,
           reason: "",
-          error: `verdict illisible (${text.length} caractères reçus)`,
+          error: `unreadable verdict (${text.length} chars received)`,
         };
       }
     }),

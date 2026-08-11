@@ -59,7 +59,7 @@ export function runAssertions(output: string, assertions: Assertion[]): Assertio
   try {
     parsed = parseJson(output);
   } catch (err) {
-    parseError = err instanceof Error ? err.message : "JSON invalide";
+    parseError = err instanceof Error ? err.message : "invalid JSON";
   }
 
   return assertions.map((assertion): AssertionResult => {
@@ -68,7 +68,7 @@ export function runAssertions(output: string, assertions: Assertion[]): Assertio
         return {
           assertion,
           passed: parseError === null,
-          detail: parseError ?? "JSON valide",
+          detail: parseError ?? "valid JSON",
         };
 
       case "contains":
@@ -80,53 +80,53 @@ export function runAssertions(output: string, assertions: Assertion[]): Assertio
         return {
           assertion,
           passed: found === want,
-          detail: `"${assertion.value}" ${found ? "présent" : "absent"}`,
+          detail: `"${assertion.value}" ${found ? "found" : "not found"}`,
         };
       }
 
       case "regex": {
         const re = new RegExp(assertion.pattern, assertion.flags);
         const matched = re.test(output);
-        return { assertion, passed: matched, detail: matched ? "correspond" : "ne correspond pas" };
+        return { assertion, passed: matched, detail: matched ? "matches" : "no match" };
       }
 
       case "json_path_exists": {
-        if (parseError) return { assertion, passed: false, detail: "JSON invalide" };
+        if (parseError) return { assertion, passed: false, detail: "invalid JSON" };
         const values = resolveAll(parsed, assertion.path);
         const present = values.some((v) => v !== undefined && v !== null);
-        return { assertion, passed: present, detail: present ? "trouvé" : "absent" };
+        return { assertion, passed: present, detail: present ? "found" : "missing" };
       }
 
       case "json_path_equals": {
-        if (parseError) return { assertion, passed: false, detail: "JSON invalide" };
+        if (parseError) return { assertion, passed: false, detail: "invalid JSON" };
         const values = resolveAll(parsed, assertion.path);
         const hit = values.some((v) => JSON.stringify(v) === JSON.stringify(assertion.value));
         return {
           assertion,
           passed: hit,
-          detail: hit ? "égal" : `obtenu ${JSON.stringify(values).slice(0, 60)}`,
+          detail: hit ? "equal" : `got ${JSON.stringify(values).slice(0, 60)}`,
         };
       }
 
       case "json_path_contains": {
-        if (parseError) return { assertion, passed: false, detail: "JSON invalide" };
+        if (parseError) return { assertion, passed: false, detail: "invalid JSON" };
         const values = resolveAll(parsed, assertion.path).map((v) => String(v).toLowerCase());
         const hit = values.some((v) => v.includes(assertion.value.toLowerCase()));
         return {
           assertion,
           passed: hit,
-          detail: hit ? "présent" : `absent parmi ${values.length} valeur(s)`,
+          detail: hit ? "found" : `absent from ${values.length} value(s)`,
         };
       }
 
       case "json_length": {
-        if (parseError) return { assertion, passed: false, detail: "JSON invalide" };
+        if (parseError) return { assertion, passed: false, detail: "invalid JSON" };
         const value = resolvePath(parsed, assertion.path);
         const length = Array.isArray(value) ? value.length : undefined;
-        if (length === undefined) return { assertion, passed: false, detail: "pas un tableau" };
+        if (length === undefined) return { assertion, passed: false, detail: "not an array" };
         const okMin = assertion.min === undefined || length >= assertion.min;
         const okMax = assertion.max === undefined || length <= assertion.max;
-        return { assertion, passed: okMin && okMax, detail: `${length} élément(s)` };
+        return { assertion, passed: okMin && okMax, detail: `${length} item(s)` };
       }
     }
   });
@@ -135,25 +135,25 @@ export function runAssertions(output: string, assertions: Assertion[]): Assertio
 export function describeAssertion(assertion: Assertion): string {
   switch (assertion.type) {
     case "json_valid":
-      return "JSON valide";
+      return "valid JSON";
     case "contains":
-      return `contient "${assertion.value}"`;
+      return `contains "${assertion.value}"`;
     case "not_contains":
-      return `ne contient pas "${assertion.value}"`;
+      return `does not contain "${assertion.value}"`;
     case "regex":
       return `regex /${assertion.pattern}/`;
     case "json_path_exists":
-      return `${assertion.path} existe`;
+      return `${assertion.path} exists`;
     case "json_path_equals":
       return `${assertion.path} = ${JSON.stringify(assertion.value)}`;
     case "json_path_contains":
-      return `${assertion.path} contient "${assertion.value}"`;
+      return `${assertion.path} contains "${assertion.value}"`;
     case "json_length": {
       const bounds = [
         assertion.min !== undefined ? `>= ${assertion.min}` : null,
         assertion.max !== undefined ? `<= ${assertion.max}` : null,
       ].filter(Boolean);
-      return `${assertion.path} ${bounds.join(" et ")}`;
+      return `${assertion.path} ${bounds.join(" and ")}`;
     }
   }
 }

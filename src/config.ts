@@ -66,25 +66,25 @@ export async function loadConfig(configPath: string): Promise<LoadedConfig> {
   const root = dirname(absolute);
 
   const raw = await readFile(absolute, "utf8").catch(() => {
-    throw new Error(`Config introuvable: ${absolute}\nLancez "forge init" pour en créer une.`);
+    throw new Error(`Config not found: ${absolute}\nRun "forge init" to create one.`);
   });
 
   const parsed = ConfigSchema.safeParse(JSON.parse(raw));
   if (!parsed.success) {
-    throw new Error(`Config invalide (${absolute}):\n${z.prettifyError(parsed.error)}`);
+    throw new Error(`Invalid config (${absolute}):\n${z.prettifyError(parsed.error)}`);
   }
 
   const casesPath = resolve(root, parsed.data.casesFile);
   const casesRaw = await readFile(casesPath, "utf8").catch(() => {
-    throw new Error(`Jeu d'évaluation introuvable: ${casesPath}`);
+    throw new Error(`Evaluation set not found: ${casesPath}`);
   });
 
   const cases = z.array(CaseSchema).safeParse(JSON.parse(casesRaw));
   if (!cases.success) {
-    throw new Error(`Jeu d'évaluation invalide (${casesPath}):\n${z.prettifyError(cases.error)}`);
+    throw new Error(`Invalid evaluation set (${casesPath}):\n${z.prettifyError(cases.error)}`);
   }
   if (cases.data.length === 0) {
-    throw new Error(`Le jeu d'évaluation est vide: ${casesPath}`);
+    throw new Error(`The evaluation set is empty: ${casesPath}`);
   }
 
   return { config: parsed.data, cases: cases.data, root };

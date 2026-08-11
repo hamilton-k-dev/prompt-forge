@@ -1,0 +1,1 @@
+{"text":"{\"score\": 0, \"reason\": \"The cache node exists but is wired as api → cache, placing it downstream of the API rather than between the front end and the API as stated in the input ('entre les deux').\"}","ms":8759}

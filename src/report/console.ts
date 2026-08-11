@@ -33,12 +33,12 @@ export function printReport(
 
   console.log("");
   console.log(
-    `  ${C.bold}${pad("CAS", width)}${C.reset}  ${pad(baseline.label, col)} ${pad(candidate.label, col)}  Δ`,
+    `  ${C.bold}${pad("CASE", width)}${C.reset}  ${pad(baseline.label, col)} ${pad(candidate.label, col)}  Δ`,
   );
   console.log(`  ${C.dim}${line}${C.reset}`);
 
   for (const row of verdict.rows) {
-    const mark = row.regression ? `  ${C.red}← RÉGRESSION${C.reset}` : "";
+    const mark = row.regression ? `  ${C.red}← REGRESSION${C.reset}` : "";
     console.log(
       `  ${pad(row.case, width)}  ${pad(score(row.baseline), col)} ${pad(score(row.candidate), col)}  ${deltaCell(row.delta, row.regression)}${mark}`,
     );
@@ -46,27 +46,27 @@ export function printReport(
 
   console.log(`  ${C.dim}${line}${C.reset}`);
   console.log(
-    `  ${C.bold}${pad("MOYENNE", width)}${C.reset}  ${pad(score(verdict.baselineAverage), col)} ${pad(score(verdict.candidateAverage), col)}  ${deltaCell(verdict.delta, false)}`,
+    `  ${C.bold}${pad("AVERAGE", width)}${C.reset}  ${pad(score(verdict.baselineAverage), col)} ${pad(score(verdict.candidateAverage), col)}  ${deltaCell(verdict.delta, false)}`,
   );
   console.log("");
 
   const errors = [...baseline.cases, ...candidate.cases].filter((c) => c.error);
   if (errors.length) {
-    console.log(`  ${C.red}${errors.length} cas en erreur:${C.reset}`);
+    console.log(`  ${C.red}${errors.length} case(s) failed:${C.reset}`);
     for (const e of errors.slice(0, 5)) console.log(`    ${e.case}: ${e.error}`);
     console.log("");
   }
 
   if (verdict.regressions.length) {
     const plural = verdict.regressions.length > 1 ? "s" : "";
-    console.log(`  ${C.red}${C.bold}${verdict.regressions.length} régression${plural} détectée${plural}.${C.reset}`);
+    console.log(`  ${C.red}${C.bold}${verdict.regressions.length} regression${plural} detected.${C.reset}`);
     if (verdict.delta > 0) {
-      console.log(`  ${C.dim}La moyenne progresse (+${verdict.delta.toFixed(2)}) et les masquait.${C.reset}`);
+      console.log(`  ${C.dim}The average rose (+${verdict.delta.toFixed(2)}) and was hiding them.${C.reset}`);
     }
   } else if (verdict.delta > 0.001) {
-    console.log(`  ${C.green}Aucune régression. Moyenne +${verdict.delta.toFixed(2)}.${C.reset}`);
+    console.log(`  ${C.green}No regression. Average +${verdict.delta.toFixed(2)}.${C.reset}`);
   } else {
-    console.log(`  Aucune régression.`);
+    console.log(`  No regression.`);
   }
   console.log("");
 }

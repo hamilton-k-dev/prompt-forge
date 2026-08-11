@@ -24,7 +24,7 @@ function caseDetail(result: CaseResult | undefined, label: string): string {
     .map((j) => {
       if (j.score === null) {
         return `<li class="skip"><span>—</span> ${escape(j.criterion)} <em>${escape(
-          j.error ?? "verdict inexploitable, critère ignoré",
+          j.error ?? "unreadable verdict — criterion skipped",
         )}</em></li>`;
       }
       const cls = j.score === 1 ? "ok" : j.score === 0 ? "ko" : "mid";
@@ -38,7 +38,7 @@ function caseDetail(result: CaseResult | undefined, label: string): string {
     <h4>${escape(label)} <b>${result.score.toFixed(2)}</b></h4>
     ${asserts ? `<ul>${asserts}</ul>` : ""}
     ${judged ? `<ul>${judged}</ul>` : ""}
-    <details><summary>Sortie (${result.ms} ms${result.cached ? ", cache" : ""})</summary><pre>${escape(
+    <details><summary>Output (${result.ms} ms${result.cached ? ", cached" : ""})</summary><pre>${escape(
       result.output.slice(0, 4000),
     )}</pre></details>
   </div>`;
@@ -59,7 +59,7 @@ export function renderHtml(
         <td class="num">${row.baseline.toFixed(2)}</td>
         <td class="num">${row.candidate.toFixed(2)}</td>
         <td class="num delta">${row.delta === 0 ? "·" : `${sign}${row.delta.toFixed(2)}`}</td>
-        <td>${row.regression ? "RÉGRESSION" : ""}</td>
+        <td>${row.regression ? "REGRESSION" : ""}</td>
       </tr>`;
     })
     .join("");
@@ -76,11 +76,11 @@ export function renderHtml(
     .join("");
 
   const headline = verdict.regressions.length
-    ? `${verdict.regressions.length} régression${verdict.regressions.length > 1 ? "s" : ""}`
-    : "Aucune régression";
+    ? `${verdict.regressions.length} regression${verdict.regressions.length > 1 ? "s" : ""}`
+    : "No regression";
 
   return `<!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prompt Forge — ${escape(meta.name)}</title>
 <style>
   :root { --bg:#0f1113; --panel:#16191c; --line:#272b30; --txt:#e6e6e4; --dim:#8a8f96;
@@ -124,27 +124,27 @@ export function renderHtml(
   <h1>Prompt Forge — ${escape(meta.name)}</h1>
   <p class="meta">${escape(meta.date)} · ${
     baseline.model === candidate.model
-      ? `modèle ${escape(baseline.model)}`
+      ? `model ${escape(baseline.model)}`
       : `${escape(baseline.model)} vs ${escape(candidate.model)}`
-  } · juge ${escape(meta.judgeModel)}${
+  } · judge ${escape(meta.judgeModel)}${
     meta.commit ? ` · commit ${escape(meta.commit)}` : ""
   }</p>
 
   <div class="headline${verdict.regressions.length ? "" : " clean"}">
-    <strong>${headline}</strong> — moyenne ${verdict.baselineAverage.toFixed(2)} →
+    <strong>${headline}</strong> — average ${verdict.baselineAverage.toFixed(2)} →
     ${verdict.candidateAverage.toFixed(2)} (${verdict.delta >= 0 ? "+" : ""}${verdict.delta.toFixed(2)})
     ${
       verdict.regressions.length && verdict.delta > 0
-        ? "<br><span style='color:var(--dim)'>La moyenne progresse et masquait les régressions.</span>"
+        ? "<br><span style='color:var(--dim)'>The average rose and was hiding the regressions.</span>"
         : ""
     }
   </div>
 
   <table>
-    <thead><tr><th>Cas</th><th class="num">${escape(baseline.label)}</th>
+    <thead><tr><th>Case</th><th class="num">${escape(baseline.label)}</th>
     <th class="num">${escape(candidate.label)}</th><th class="num">Δ</th><th></th></tr></thead>
     <tbody>${rows}</tbody>
-    <tfoot><tr><td>MOYENNE</td><td class="num">${verdict.baselineAverage.toFixed(2)}</td>
+    <tfoot><tr><td>AVERAGE</td><td class="num">${verdict.baselineAverage.toFixed(2)}</td>
     <td class="num">${verdict.candidateAverage.toFixed(2)}</td>
     <td class="num">${verdict.delta >= 0 ? "+" : ""}${verdict.delta.toFixed(2)}</td><td></td></tr></tfoot>
   </table>

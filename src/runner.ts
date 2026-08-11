@@ -116,7 +116,7 @@ export async function runVariant(
         judgeScore,
         score: combine(hardScore, judgeScore, config.hardWeight),
         error: judgeErrors
-          ? `${judgeErrors} verdict(s) de juge inexploitable(s) — critère(s) ignoré(s)`
+          ? `${judgeErrors} unreadable judge verdict(s) — criterion skipped`
           : null,
       };
     } catch (err) {
@@ -130,7 +130,7 @@ export async function runVariant(
         hardScore: null,
         judgeScore: null,
         score: 0,
-        error: err instanceof Error ? err.message : "erreur inconnue",
+        error: err instanceof Error ? err.message : "unknown error",
       };
     }
   });

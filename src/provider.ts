@@ -48,7 +48,7 @@ export async function complete(
   const key = process.env.OPENROUTER_API_KEY;
   if (!key) {
     throw new Error(
-      "OPENROUTER_API_KEY absente. Exportez-la ou placez-la dans un .env chargé par votre shell.",
+      "OPENROUTER_API_KEY is not set. Export it, or load it from a .env in your shell.",
     );
   }
 
@@ -113,7 +113,7 @@ export async function complete(
 
   if (lastError !== null || text === null) {
     const detail = lastError instanceof Error ? lastError.message : String(lastError);
-    throw new Error(`${detail} (après ${retries} reprises)`);
+    throw new Error(`${detail} (after ${retries} retries)`);
   }
 
   const result = { text, ms: Date.now() - started };

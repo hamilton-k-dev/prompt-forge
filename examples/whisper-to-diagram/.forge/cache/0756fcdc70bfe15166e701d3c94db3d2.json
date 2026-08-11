@@ -1,0 +1,1 @@
+{"text":"{\"score\": 1, \"reason\": \"The edge is correctly directed from \\\"api\\\" to \\\"stripe\\\" with label \\\"appels de paiement\\\", reflecting the API as caller despite the passive phrasing in the input.\"}","ms":4238}

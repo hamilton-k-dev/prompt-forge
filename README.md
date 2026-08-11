@@ -55,22 +55,22 @@ node dist/cli.js run --baseline prompts/v2.md --candidate prompts/v3.md
 ```
 
 ```
-  8 cas · anthropic/claude-opus-5 · juge anthropic/claude-opus-5
+  8 cases · anthropic/claude-opus-5 · judge anthropic/claude-opus-5
 
-  CAS                       v2      v3       Δ
-  ──────────────────────────────────────────────
-  architecture simple       1.00    1.00     ·
-  composants implicites     1.00    1.00     ·
-  file et worker            1.00    1.00     ·
-  vocabulaire ambigu        1.00    1.00     ·
-  description non linéaire  0.93    0.93     ·
-  anglais                   1.00    1.00     ·
-  labels d'arêtes           1.00    1.00     ·
-  un seul composant         1.00    1.00     ·
-  ──────────────────────────────────────────────
-  MOYENNE                   0.99    0.99     ·
+  CASE                      v2      v3       Δ
+  ──────────────────────────────────────────────────
+  simple architecture       1.00    1.00     ·
+  implicit components       1.00    1.00     ·
+  queue and worker          1.00    1.00     ·
+  ambiguous vocabulary      1.00    1.00     ·
+  non-linear speech         0.87    0.87     ·
+  english input             1.00    1.00     ·
+  edge labels               1.00    1.00     ·
+  single component          1.00    1.00     ·
+  ──────────────────────────────────────────────────
+  AVERAGE                   0.98    0.98     ·
 
-  Aucune régression.
+  No regression.
 ```
 
 ---
@@ -183,7 +183,16 @@ node dist/cli.js run \
   --candidate-model anthropic/claude-haiku-4.5
 ```
 
-Run against the whisper-to-diagram prompt, Haiku 4.5 matched Opus 5 on all 8 cases — which is a concrete, actionable answer rather than a guess.
+```
+  CASE                      claude-opus-5    claude-haiku-4.5  Δ
+  ────────────────────────────────────────────────────────────────
+  non-linear speech         0.87             1.00              ▲ +0.13
+  …
+  ────────────────────────────────────────────────────────────────
+  AVERAGE                   0.98             1.00              ▲ +0.02
+```
+
+Run against the whisper-to-diagram prompt, Haiku 4.5 matched Opus 5 on every case and beat it on one — a concrete, actionable answer rather than a guess.
 
 ---
 

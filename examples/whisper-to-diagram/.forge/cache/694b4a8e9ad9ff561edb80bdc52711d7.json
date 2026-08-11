@@ -1,0 +1,1 @@
+{"text":"{\"score\": 0.5, \"reason\": \"Le nœud Redis est bien présent comme composant, mais les arêtes (front→api, api→cache) le placent en aval de l'API au lieu de le situer entre le front et l'API comme l'exige le critère.\"}","ms":9872}

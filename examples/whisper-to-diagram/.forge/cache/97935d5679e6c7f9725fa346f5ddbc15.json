@@ -1,0 +1,1 @@
+{"text":"{\"score\": 1, \"reason\": \"The S3 bucket node has kind 'storage' and the Stripe node has kind 'external', exactly as required.\"}","ms":4986}

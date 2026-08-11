@@ -1,0 +1,1 @@
+{"text":"{\"score\": 1, \"reason\": \"The edge worker→s3 is explicitly labelled \\\"lit les fichiers\\\", which matches the allowed convention of worker to S3 labelled as a read.\"}","ms":7214}

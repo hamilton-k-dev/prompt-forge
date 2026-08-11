@@ -1,5 +1,5 @@
 {
-  "name": "whisper-to-diagram — extraction de graphe",
+  "name": "whisper-to-diagram \u2014 graph extraction",
   "model": "anthropic/claude-opus-5",
   "judgeModel": "anthropic/claude-opus-5",
   "maxTokens": 3000,

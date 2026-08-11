@@ -39,25 +39,25 @@ function currentCommit(): string | null {
 }
 
 const HELP = `
-prompt-forge — banc de test A/B pour prompts
+prompt-forge — an A/B test harness for prompts
 
   forge run --baseline <prompt> --candidate <prompt> [options]
 
-    --config <path>            Config à utiliser     (défaut: forge.config.json)
-    --baseline-model <model>   Surcharge le modèle de la référence
-    --candidate-model <model>  Surcharge le modèle du candidat
-    --out <path>        Rapport HTML                 (défaut: .forge/report.html)
-    --no-cache          Ignore le cache de réponses
-    --json              N'affiche que le JSON du run
+    --config <path>             Config file          (default: forge.config.json)
+    --out <path>                HTML report          (default: .forge/report.html)
+    --baseline-model <model>    Override the baseline model
+    --candidate-model <model>   Override the candidate model
+    --no-cache                  Ignore the response cache
+    --json                      Print the run record only
 
-  Sort en code 1 si une régression est détectée, pour bloquer une CI.
+  Exits 1 when a regression is detected, so it can block a CI pipeline.
 `;
 
 async function run(args: Args): Promise<number> {
   const baselinePath = args.baseline;
   const candidatePath = args.candidate;
   if (typeof baselinePath !== "string" || typeof candidatePath !== "string") {
-    console.error("Il faut --baseline <prompt> et --candidate <prompt>.");
+    console.error("Both --baseline <prompt> and --candidate <prompt> are required.");
     return 2;
   }
 
@@ -76,7 +76,7 @@ async function run(args: Args): Promise<number> {
     const models =
       baselineModel === candidateModel ? config.model : `${baselineModel} vs ${candidateModel}`;
     console.log(
-      `\n  ${cases.length} cas · ${models} · juge ${config.judgeModel}${cacheDir ? "" : " · sans cache"}`,
+      `\n  ${cases.length} cases · ${models} · judge ${config.judgeModel}${cacheDir ? "" : " · no cache"}`,
     );
   }
 
@@ -122,7 +122,7 @@ async function run(args: Args): Promise<number> {
     console.log(JSON.stringify(record, null, 2));
   } else {
     printReport(baseline, candidate, verdict);
-    console.log(`  Rapport: ${htmlPath}\n`);
+    console.log(`  Report: ${htmlPath}\n`);
   }
 
   return verdict.regressions.length ? 1 : 0;
@@ -130,7 +130,7 @@ async function run(args: Args): Promise<number> {
 
 async function init(): Promise<number> {
   const config = {
-    name: "mon-prompt",
+    name: "my-prompt",
     model: "anthropic/claude-opus-5",
     judgeModel: "anthropic/claude-opus-5",
     regressionThreshold: -0.1,
@@ -139,15 +139,15 @@ async function init(): Promise<number> {
   };
   const cases = [
     {
-      name: "cas d'exemple",
-      input: "Remplacez ceci par une vraie entrée.",
+      name: "example case",
+      input: "Replace this with a real input.",
       assert: [{ type: "json_valid" }],
-      judge: [{ criterion: "La réponse répond réellement à la question posée." }],
+      judge: [{ criterion: "The answer actually addresses the question asked." }],
     },
   ];
   await writeFile("forge.config.json", `${JSON.stringify(config, null, 2)}\n`);
   await writeFile("cases.json", `${JSON.stringify(cases, null, 2)}\n`);
-  console.log("Créé: forge.config.json et cases.json");
+  console.log("Created: forge.config.json and cases.json");
   return 0;
 }
 

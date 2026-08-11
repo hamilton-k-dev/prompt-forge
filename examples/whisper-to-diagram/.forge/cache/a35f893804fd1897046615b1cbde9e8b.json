@@ -1,0 +1,1 @@
+{"text":"{\"score\": 1, \"reason\": \"Le nœud \\\"cache\\\" (Cache Redis) est bien présent et placé entre les deux via les arêtes frontend→cache et cache→api, respectant l'ordre front / cache / API.\"}","ms":6053}

@@ -1,0 +1,1 @@
+{"text":"{\"score\": 1, \"reason\": \"The Postgres node has kind 'database' and the front-end node has kind 'client', fully satisfying the criterion.\"}","ms":4989}

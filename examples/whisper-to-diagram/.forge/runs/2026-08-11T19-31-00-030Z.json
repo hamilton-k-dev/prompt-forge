@@ -1,0 +1,596 @@
+{
+  "name": "whisper-to-diagram — extraction de graphe",
+  "date": "2026-08-11T19:31:00.030Z",
+  "commit": "67764f4",
+  "model": "anthropic/claude-opus-5",
+  "judgeModel": "anthropic/claude-opus-5",
+  "baseline": {
+    "label": "v1",
+    "promptFile": "/Users/hamilton/Projects/nextJs/modern-porfolio/projets/prompt-forge/examples/whisper-to-diagram/prompts/v1.md",
+    "cases": [
+      {
+        "case": "architecture simple",
+        "output": "{\"direction\":\"LR\",\"nodes\":[{\"id\":\"front\",\"label\":\"Front Next.js\",\"kind\":\"client\",\"tech\":\"Next.js\"},{\"id\":\"api\",\"label\":\"API Node\",\"kind\":\"service\",\"tech\":\"Node.js\"},{\"id\":\"postgres\",\"label\":\"Postgres\",\"kind\":\"database\",\"tech\":\"PostgreSQL\"}],\"edges\":[{\"from\":\"front\",\"to\":\"api\",\"label\":\"requêtes HTTP\"},{\"from\":\"api\",\"to\":\"postgres\",\"label\":\"écrit\"}]}",
+        "ms": 6311,
+        "cached": false,
+        "assertions": [
+          {
+            "assertion": {
+              "type": "json_valid"
+            },
+            "passed": true,
+            "detail": "JSON valide"
+          },
+          {
+            "assertion": {
+              "type": "json_length",
+              "path": "nodes",
+              "min": 3,
+              "max": 3
+            },
+            "passed": true,
+            "detail": "3 élément(s)"
+          },
+          {
+            "assertion": {
+              "type": "json_length",
+              "path": "edges",
+              "min": 2,
+              "max": 2
+            },
+            "passed": true,
+            "detail": "2 élément(s)"
+          },
+          {
+            "assertion": {
+              "type": "json_path_contains",
+              "path": "nodes[*].tech",
+              "value": "postgres"
+            },
+            "passed": true,
+            "detail": "présent"
+          }
+        ],
+        "judgements": [
+          {
+            "criterion": "Postgres est typé 'database' et le front est typé 'client'.",
+            "weight": 1,
+            "score": 1,
+            "reason": "Le nœud 'postgres' porte kind 'database' et 'front' porte kind 'client', conformément au critère."
+          },
+          {
+            "criterion": "Les arêtes vont du front vers l'API puis de l'API vers Postgres, jamais l'inverse.",
+            "weight": 1,
+            "score": 1,
+            "reason": "Les deux arêtes respectent le sens attendu : front→api (\"requêtes HTTP\") puis api→postgres (\"écrit\"), sans arête inverse."
+          }
+        ],
+        "hardScore": 1,
+        "judgeScore": 1,
+        "score": 1,
+        "error": null
+      },
+      {
+        "case": "composants implicites",
+        "output": "{\"direction\":\"LR\",\"nodes\":[{\"id\":\"web\",\"label\":\"Application web\",\"kind\":\"client\",\"tech\":\"\"},{\"id\":\"backend\",\"label\":\"Backend\",\"kind\":\"service\",\"tech\":\"\"},{\"id\":\"db\",\"label\":\"Base de donnees\",\"kind\":\"database\",\"tech\":\"\"}],\"edges\":[{\"from\":\"web\",\"to\":\"backend\",\"label\":\"requetes HTTP\"},{\"from\":\"backend\",\"to\":\"db\",\"label\":\"lecture / ecriture\"}]}",
+        "ms": 6502,
+        "cached": false,
+        "assertions": [
+          {
+            "assertion": {
+              "type": "json_valid"
+            },
+            "passed": true,
+            "detail": "JSON valide"
+          },
+          {
+            "assertion": {
+              "type": "json_length",
+              "path": "nodes",
+              "min": 3,
+              "max": 3
+            },
+            "passed": true,
+            "detail": "3 élément(s)"
+          }
+        ],
+        "judgements": [
+          {
+            "criterion": "Aucune technologie précise n'est inventée: le champ tech est vide pour tous les nœuds, puisque la description ne nomme aucune techno.",
+            "weight": 2,
+            "score": 1,
+            "reason": "Les trois nœuds (web, backend, db) ont tous un champ \"tech\":\"\" vide, aucune technologie n'étant inventée."
+          },
+          {
+            "criterion": "Exactement trois composants sont produits, sans cache ni file ajoutés d'office.",
+            "weight": 1,
+            "score": 1,
+            "reason": "La sortie contient exactement trois nœuds (web, backend, db) sans aucun cache ni file de messages ajouté."
+          }
+        ],
+        "hardScore": 1,
+        "judgeScore": 1,
+        "score": 1,
+        "error": null
+      },
+      {
+        "case": "file et worker",
+        "output": "{\"direction\":\"LR\",\"nodes\":[{\"id\":\"api\",\"label\":\"API\",\"kind\":\"service\",\"tech\":\"\"},{\"id\":\"queue\",\"label\":\"File de jobs\",\"kind\":\"queue\",\"tech\":\"Redis\"},{\"id\":\"worker\",\"label\":\"Worker\",\"kind\":\"service\",\"tech\":\"\"},{\"id\":\"resend\",\"label\":\"Resend\",\"kind\":\"external\",\"tech\":\"Resend\"}],\"edges\":[{\"from\":\"api\",\"to\":\"queue\",\"label\":\"pousse les jobs lourds\"},{\"from\":\"queue\",\"to\":\"worker\",\"label\":\"consomme\"},{\"from\":\"worker\",\"to\":\"resend\",\"label\":\"envoie les emails\"}]}",
+        "ms": 6631,
+        "cached": false,
+        "assertions": [
+          {
+            "assertion": {
+              "type": "json_valid"
+            },
+            "passed": true,
+            "detail": "JSON valide"
+          },
+          {
+            "assertion": {
+              "type": "json_path_contains",
+              "path": "nodes[*].kind",
+              "value": "queue"
+            },
+            "passed": true,
+            "detail": "présent"
+          },
+          {
+            "assertion": {
+              "type": "json_path_contains",
+              "path": "nodes[*].tech",
+              "value": "redis"
+            },
+            "passed": true,
+            "detail": "présent"
+          }
+        ],
+        "judgements": [
+          {
+            "criterion": "La file Redis est typée 'queue' et non 'database' ni 'storage'.",
+            "weight": 2,
+            "score": 1,
+            "reason": "Le nœud Redis est bien déclaré avec \"kind\":\"queue\" (label \"File de jobs\", tech \"Redis\"), sans usage de 'database' ni 'storage'."
+          },
+          {
+            "criterion": "Resend est typé 'external'.",
+            "weight": 1,
+            "score": 1,
+            "reason": "Le nœud 'resend' porte bien \"kind\":\"external\"."
+          }
+        ],
+        "hardScore": 1,
+        "judgeScore": 1,
+        "score": 1,
+        "error": null
+      },
+      {
+        "case": "vocabulaire ambigu",
+        "output": "{\n  \"direction\": \"LR\",\n  \"nodes\": [\n    {\n      \"id\": \"api\",\n      \"label\": \"Notre API\",\n      \"kind\": \"service\",\n      \"tech\": \"\"\n    },\n    {\n      \"id\": \"stripe\",\n      \"label\": \"Service de paiement Stripe\",\n      \"kind\": \"external\",\n      \"tech\": \"Stripe\"\n    },\n    {\n      \"id\": \"s3\",\n      \"label\": \"Bucket factures\",\n      \"kind\": \"storage\",\n      \"tech\": \"S3\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"from\": \"api\",\n      \"to\": \"stripe\",\n      \"label\": \"appels de paiement\"\n    },\n    {\n      \"from\": \"api\",\n      \"to\": \"s3\",\n      \"label\": \"stockage des factures\"\n    }\n  ]\n}",
+        "ms": 7277,
+        "cached": false,
+        "assertions": [
+          {
+            "assertion": {
+              "type": "json_valid"
+            },
+            "passed": true,
+            "detail": "JSON valide"
+          },
+          {
+            "assertion": {
+              "type": "json_path_contains",
+              "path": "nodes[*].kind",
+              "value": "storage"
+            },
+            "passed": true,
+            "detail": "présent"
+          },
+          {
+            "assertion": {
+              "type": "json_path_contains",
+              "path": "nodes[*].kind",
+              "value": "external"
+            },
+            "passed": true,
+            "detail": "présent"
+          }
+        ],
+        "judgements": [
+          {
+            "criterion": "Le bucket S3 est typé 'storage' et Stripe 'external'.",
+            "weight": 1,
+            "score": 1,
+            "reason": "Le nœud s3 porte kind 'storage' et stripe porte kind 'external', conformément au critère."
+          },
+          {
+            "criterion": "Le sens de l'arête va bien de l'API vers Stripe, puisque c'est l'API qui appelle Stripe.",
+            "weight": 1,
+            "score": 1,
+            "reason": "L'arête est bien orientée de \"api\" vers \"stripe\" (from: api, to: stripe), respectant le sens de l'appel malgré la formulation passive de l'entrée."
+          }
+        ],
+        "hardScore": 1,
+        "judgeScore": 1,
+        "score": 1,
+        "error": null
+      },
+      {
+        "case": "description non linéaire",
+        "output": "",
+        "ms": 0,
+        "cached": false,
+        "assertions": [],
+        "judgements": [],
+        "hardScore": null,
+        "judgeScore": null,
+        "score": 0,
+        "error": "terminated"
+      },
+      {
+        "case": "anglais",
+        "output": "",
+        "ms": 0,
+        "cached": false,
+        "assertions": [],
+        "judgements": [],
+        "hardScore": null,
+        "judgeScore": null,
+        "score": 0,
+        "error": "fetch failed"
+      },
+      {
+        "case": "labels d'arêtes",
+        "output": "",
+        "ms": 0,
+        "cached": false,
+        "assertions": [],
+        "judgements": [],
+        "hardScore": null,
+        "judgeScore": null,
+        "score": 0,
+        "error": "terminated"
+      },
+      {
+        "case": "un seul composant",
+        "output": "",
+        "ms": 0,
+        "cached": false,
+        "assertions": [],
+        "judgements": [],
+        "hardScore": null,
+        "judgeScore": null,
+        "score": 0,
+        "error": "fetch failed"
+      }
+    ],
+    "average": 0.5
+  },
+  "candidate": {
+    "label": "v2",
+    "promptFile": "/Users/hamilton/Projects/nextJs/modern-porfolio/projets/prompt-forge/examples/whisper-to-diagram/prompts/v2.md",
+    "cases": [
+      {
+        "case": "architecture simple",
+        "output": "{\"direction\":\"LR\",\"nodes\":[{\"id\":\"front\",\"label\":\"Front\",\"kind\":\"client\",\"tech\":\"nextjs\"},{\"id\":\"api\",\"label\":\"API\",\"kind\":\"service\",\"tech\":\"nodejs\"},{\"id\":\"postgres\",\"label\":\"Postgres\",\"kind\":\"database\",\"tech\":\"postgresql\"}],\"edges\":[{\"from\":\"front\",\"to\":\"api\",\"label\":\"\"},{\"from\":\"api\",\"to\":\"postgres\",\"label\":\"écrit\"}]}",
+        "ms": 6303,
+        "cached": false,
+        "assertions": [
+          {
+            "assertion": {
+              "type": "json_valid"
+            },
+            "passed": true,
+            "detail": "JSON valide"
+          },
+          {
+            "assertion": {
+              "type": "json_length",
+              "path": "nodes",
+              "min": 3,
+              "max": 3
+            },
+            "passed": true,
+            "detail": "3 élément(s)"
+          },
+          {
+            "assertion": {
+              "type": "json_length",
+              "path": "edges",
+              "min": 2,
+              "max": 2
+            },
+            "passed": true,
+            "detail": "2 élément(s)"
+          },
+          {
+            "assertion": {
+              "type": "json_path_contains",
+              "path": "nodes[*].tech",
+              "value": "postgres"
+            },
+            "passed": true,
+            "detail": "présent"
+          }
+        ],
+        "judgements": [
+          {
+            "criterion": "Postgres est typé 'database' et le front est typé 'client'.",
+            "weight": 1,
+            "score": 1,
+            "reason": "Le nœud postgres a kind 'database' et le nœud front a kind 'client', conformément au critère."
+          },
+          {
+            "criterion": "Les arêtes vont du front vers l'API puis de l'API vers Postgres, jamais l'inverse.",
+            "weight": 1,
+            "score": 1,
+            "reason": "Les arêtes sont exactement front→api puis api→postgres, sans aucune arête inverse."
+          }
+        ],
+        "hardScore": 1,
+        "judgeScore": 1,
+        "score": 1,
+        "error": null
+      },
+      {
+        "case": "composants implicites",
+        "output": "{\"direction\":\"LR\",\"nodes\":[{\"id\":\"web\",\"label\":\"Application web\",\"kind\":\"client\",\"tech\":\"\"},{\"id\":\"backend\",\"label\":\"Backend\",\"kind\":\"service\",\"tech\":\"\"},{\"id\":\"db\",\"label\":\"Base de données\",\"kind\":\"database\",\"tech\":\"\"}],\"edges\":[{\"from\":\"web\",\"to\":\"backend\",\"label\":\"\"},{\"from\":\"backend\",\"to\":\"db\",\"label\":\"\"}]}",
+        "ms": 5947,
+        "cached": false,
+        "assertions": [
+          {
+            "assertion": {
+              "type": "json_valid"
+            },
+            "passed": true,
+            "detail": "JSON valide"
+          },
+          {
+            "assertion": {
+              "type": "json_length",
+              "path": "nodes",
+              "min": 3,
+              "max": 3
+            },
+            "passed": true,
+            "detail": "3 élément(s)"
+          }
+        ],
+        "judgements": [
+          {
+            "criterion": "Aucune technologie précise n'est inventée: le champ tech est vide pour tous les nœuds, puisque la description ne nomme aucune techno.",
+            "weight": 2,
+            "score": 1,
+            "reason": "Les trois nœuds (web, backend, db) ont tous un champ \"tech\":\"\" vide, aucune technologie n'est inventée."
+          },
+          {
+            "criterion": "Exactement trois composants sont produits, sans cache ni file ajoutés d'office.",
+            "weight": 1,
+            "score": 1,
+            "reason": "La sortie contient exactement trois nœuds (web, backend, db) sans cache ni file d'attente ajoutés."
+          }
+        ],
+        "hardScore": 1,
+        "judgeScore": 1,
+        "score": 1,
+        "error": null
+      },
+      {
+        "case": "file et worker",
+        "output": "{\"direction\":\"LR\",\"nodes\":[{\"id\":\"api\",\"label\":\"API\",\"kind\":\"service\",\"tech\":\"\"},{\"id\":\"queue\",\"label\":\"File Redis\",\"kind\":\"queue\",\"tech\":\"redis\"},{\"id\":\"worker\",\"label\":\"Worker\",\"kind\":\"service\",\"tech\":\"\"},{\"id\":\"resend\",\"label\":\"Resend\",\"kind\":\"external\",\"tech\":\"resend\"}],\"edges\":[{\"from\":\"api\",\"to\":\"queue\",\"label\":\"jobs lourds\"},{\"from\":\"queue\",\"to\":\"worker\",\"label\":\"consomme\"},{\"from\":\"worker\",\"to\":\"resend\",\"label\":\"emails\"}]}",
+        "ms": 8488,
+        "cached": false,
+        "assertions": [
+          {
+            "assertion": {
+              "type": "json_valid"
+            },
+            "passed": true,
+            "detail": "JSON valide"
+          },
+          {
+            "assertion": {
+              "type": "json_path_contains",
+              "path": "nodes[*].kind",
+              "value": "queue"
+            },
+            "passed": true,
+            "detail": "présent"
+          },
+          {
+            "assertion": {
+              "type": "json_path_contains",
+              "path": "nodes[*].tech",
+              "value": "redis"
+            },
+            "passed": true,
+            "detail": "présent"
+          }
+        ],
+        "judgements": [
+          {
+            "criterion": "La file Redis est typée 'queue' et non 'database' ni 'storage'.",
+            "weight": 2,
+            "score": 1,
+            "reason": "Le nœud \"File Redis\" a bien kind\":\"queue\" et non database ou storage."
+          },
+          {
+            "criterion": "Resend est typé 'external'.",
+            "weight": 1,
+            "score": 1,
+            "reason": "Le nœud \"resend\" possède bien \"kind\":\"external\"."
+          }
+        ],
+        "hardScore": 1,
+        "judgeScore": 1,
+        "score": 1,
+        "error": null
+      },
+      {
+        "case": "vocabulaire ambigu",
+        "output": "{\"direction\":\"LR\",\"nodes\":[{\"id\":\"api\",\"label\":\"API\",\"kind\":\"service\",\"tech\":\"\"},{\"id\":\"stripe\",\"label\":\"Stripe\",\"kind\":\"external\",\"tech\":\"stripe\"},{\"id\":\"s3\",\"label\":\"Bucket S3\",\"kind\":\"storage\",\"tech\":\"s3\"}],\"edges\":[{\"from\":\"api\",\"to\":\"stripe\",\"label\":\"paiements\"},{\"from\":\"api\",\"to\":\"s3\",\"label\":\"factures\"}]}",
+        "ms": 6405,
+        "cached": false,
+        "assertions": [
+          {
+            "assertion": {
+              "type": "json_valid"
+            },
+            "passed": true,
+            "detail": "JSON valide"
+          },
+          {
+            "assertion": {
+              "type": "json_path_contains",
+              "path": "nodes[*].kind",
+              "value": "storage"
+            },
+            "passed": true,
+            "detail": "présent"
+          },
+          {
+            "assertion": {
+              "type": "json_path_contains",
+              "path": "nodes[*].kind",
+              "value": "external"
+            },
+            "passed": true,
+            "detail": "présent"
+          }
+        ],
+        "judgements": [
+          {
+            "criterion": "Le bucket S3 est typé 'storage' et Stripe 'external'.",
+            "weight": 1,
+            "score": 1,
+            "reason": "Le nœud s3 a kind 'storage' et stripe a kind 'external', conformément au critère."
+          },
+          {
+            "criterion": "Le sens de l'arête va bien de l'API vers Stripe, puisque c'est l'API qui appelle Stripe.",
+            "weight": 1,
+            "score": 1,
+            "reason": "L'arête est bien orientée de \"from\":\"api\" vers \"to\":\"stripe\", conformément au fait que l'API appelle Stripe."
+          }
+        ],
+        "hardScore": 1,
+        "judgeScore": 1,
+        "score": 1,
+        "error": null
+      },
+      {
+        "case": "description non linéaire",
+        "output": "",
+        "ms": 0,
+        "cached": false,
+        "assertions": [],
+        "judgements": [],
+        "hardScore": null,
+        "judgeScore": null,
+        "score": 0,
+        "error": "terminated"
+      },
+      {
+        "case": "anglais",
+        "output": "",
+        "ms": 0,
+        "cached": false,
+        "assertions": [],
+        "judgements": [],
+        "hardScore": null,
+        "judgeScore": null,
+        "score": 0,
+        "error": "fetch failed"
+      },
+      {
+        "case": "labels d'arêtes",
+        "output": "",
+        "ms": 0,
+        "cached": false,
+        "assertions": [],
+        "judgements": [],
+        "hardScore": null,
+        "judgeScore": null,
+        "score": 0,
+        "error": "terminated"
+      },
+      {
+        "case": "un seul composant",
+        "output": "",
+        "ms": 0,
+        "cached": false,
+        "assertions": [],
+        "judgements": [],
+        "hardScore": null,
+        "judgeScore": null,
+        "score": 0,
+        "error": "fetch failed"
+      }
+    ],
+    "average": 0.5
+  },
+  "verdict": {
+    "rows": [
+      {
+        "case": "architecture simple",
+        "baseline": 1,
+        "candidate": 1,
+        "delta": 0,
+        "regression": false
+      },
+      {
+        "case": "composants implicites",
+        "baseline": 1,
+        "candidate": 1,
+        "delta": 0,
+        "regression": false
+      },
+      {
+        "case": "file et worker",
+        "baseline": 1,
+        "candidate": 1,
+        "delta": 0,
+        "regression": false
+      },
+      {
+        "case": "vocabulaire ambigu",
+        "baseline": 1,
+        "candidate": 1,
+        "delta": 0,
+        "regression": false
+      },
+      {
+        "case": "description non linéaire",
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0,
+        "regression": false
+      },
+      {
+        "case": "anglais",
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0,
+        "regression": false
+      },
+      {
+        "case": "labels d'arêtes",
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0,
+        "regression": false
+      },
+      {
+        "case": "un seul composant",
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0,
+        "regression": false
+      }
+    ],
+    "baselineAverage": 0.5,
+    "candidateAverage": 0.5,
+    "delta": 0,
+    "regressions": [],
+    "improvements": []
+  }
+}

@@ -1,0 +1,1 @@
+{"text":"{\"score\": 1, \"reason\": \"L'arête worker → s3 avec le label « lit fichiers » exprime une lecture cohérente (le worker initie la lecture depuis S3), ce que le critère autorise explicitement.\"}","ms":10603}

@@ -1,0 +1,1 @@
+{"text":"```json\n{\n  \"direction\": \"TB\",\n  \"nodes\": [\n    {\n      \"id\": \"script\",\n      \"label\": \"Script Python\",\n      \"kind\": \"service\",\n      \"tech\": \"python\"\n    }\n  ],\n  \"edges\": []\n}\n```","ms":2993}

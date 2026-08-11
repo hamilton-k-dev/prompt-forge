@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt Forge — whisper-to-diagram — extraction de graphe</title>
+<style>
+  :root { --bg:#0f1113; --panel:#16191c; --line:#272b30; --txt:#e6e6e4; --dim:#8a8f96;
+          --up:#4ade80; --down:#fbbf24; --reg:#f87171; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:40px 24px; background:var(--bg); color:var(--txt);
+         font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .wrap { max-width:1100px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 4px; letter-spacing:.02em; }
+  .meta { color:var(--dim); font-size:12px; margin-bottom:28px; }
+  .headline { font-size:16px; padding:14px 18px; border:1px solid var(--line);
+              border-left:3px solid var(--reg); margin-bottom:28px; background:var(--panel); }
+  .headline.clean { border-left-color:var(--up); }
+  table { width:100%; border-collapse:collapse; margin-bottom:40px; }
+  th,td { padding:9px 12px; border-bottom:1px solid var(--line); text-align:left; }
+  th { color:var(--dim); font-weight:500; font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
+  tr.up .delta { color:var(--up); } tr.down .delta { color:var(--down); }
+  tr.reg { background:rgba(248,113,113,.07); } tr.reg .delta,tr.reg td:last-child { color:var(--reg); }
+  tfoot td { font-weight:700; border-top:2px solid var(--line); }
+  .case { border:1px solid var(--line); margin-bottom:14px; background:var(--panel); }
+  .case.reg { border-color:var(--reg); }
+  .case h3 { margin:0; padding:12px 16px; border-bottom:1px solid var(--line); font-size:13px; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; }
+  .col { padding:14px 16px; } .col + .col { border-left:1px solid var(--line); }
+  .col h4 { margin:0 0 10px; font-size:12px; color:var(--dim); font-weight:500; }
+  .col h4 b { color:var(--txt); float:right; }
+  ul { list-style:none; margin:0 0 12px; padding:0; font-size:12px; }
+  li { padding:3px 0; color:var(--dim); }
+  li span { display:inline-block; width:22px; }
+  li.ok span { color:var(--up); } li.ko span { color:var(--reg); } li.mid span { color:var(--down); }
+  li.skip { opacity:.55; font-style:italic; }
+  li em { font-style:normal; opacity:.65; }
+  details summary { cursor:pointer; color:var(--dim); font-size:12px; }
+  pre { white-space:pre-wrap; word-break:break-word; background:var(--bg); padding:12px;
+        border:1px solid var(--line); font-size:11px; max-height:340px; overflow:auto; }
+  .err { color:var(--reg); }
+  @media (max-width:760px){ .cols{grid-template-columns:1fr} .col+.col{border-left:0;border-top:1px solid var(--line)} }
+</style></head>
+<body><div class="wrap">
+  <h1>Prompt Forge — whisper-to-diagram — extraction de graphe</h1>
+  <p class="meta">11/08/2026 21:13:52 · anthropic/claude-opus-5 vs anthropic/claude-haiku-4.5 · juge anthropic/claude-opus-5 · commit 67764f4</p>
+
+  <div class="headline clean">
+    <strong>Aucune régression</strong> — moyenne 0.99 →
+    1.00 (+0.01)
+    
+  </div>
+
+  <table>
+    <thead><tr><th>Cas</th><th class="num">claude-opus-5</th>
+    <th class="num">claude-haiku-4.5</th><th class="num">Δ</th><th></th></tr></thead>
+    <tbody><tr class="">
+        <td>architecture simple</td>
+        <td class="num">1.00</td>
+        <td class="num">1.00</td>
+        <td class="num delta">·</td>
+        <td></td>
+      </tr><tr class="">
+        <td>composants implicites</td>
+        <td class="num">1.00</td>
+        <td class="num">1.00</td>
+        <td class="num delta">·</td>
+        <td></td>
+      </tr><tr class="">
+        <td>file et worker</td>
+        <td class="num">1.00</td>
+        <td class="num">1.00</td>
+        <td class="num delta">·</td>
+        <td></td>
+      </tr><tr class="">
+        <td>vocabulaire ambigu</td>
+        <td class="num">1.00</td>
+        <td class="num">1.00</td>
+        <td class="num delta">·</td>
+        <td></td>
+      </tr><tr class="up">
+        <td>description non linéaire</td>
+        <td class="num">0.93</td>
+        <td class="num">1.00</td>
+        <td class="num delta">+0.07</td>
+        <td></td>
+      </tr><tr class="">
+        <td>anglais</td>
+        <td class="num">1.00</td>
+        <td class="num">1.00</td>
+        <td class="num delta">·</td>
+        <td></td>
+      </tr><tr class="">
+        <td>labels d'arêtes</td>
+        <td class="num">1.00</td>
+        <td class="num">1.00</td>
+        <td class="num delta">·</td>
+        <td></td>
+      </tr><tr class="">
+        <td>un seul composant</td>
+        <td class="num">1.00</td>
+        <td class="num">1.00</td>
+        <td class="num delta">·</td>
+        <td></td>
+      </tr></tbody>
+    <tfoot><tr><td>MOYENNE</td><td class="num">0.99</td>
+    <td class="num">1.00</td>
+    <td class="num">+0.01</td><td></td></tr></tfoot>
+  </table>
+
+  <section class="case ">
+        <h3>architecture simple</h3>
+        <div class="cols"><div class="col">
+    <h4>claude-opus-5 <b>1.00</b></h4>
+    <ul><li class="ok"><span>✓</span> JSON valide <em>JSON valide</em></li><li class="ok"><span>✓</span> nodes &gt;= 3 et &lt;= 3 <em>3 élément(s)</em></li><li class="ok"><span>✓</span> edges &gt;= 2 et &lt;= 2 <em>2 élément(s)</em></li><li class="ok"><span>✓</span> nodes[*].tech contient &quot;postgres&quot; <em>présent</em></li></ul>
+    <ul><li class="ok"><span>1</span> Postgres est typé 'database' et le front est typé 'client'. <em>Le nœud Postgres a kind 'database' et le nœud Front Next.js a kind 'client', conformément au critère.</em></li><li class="ok"><span>1</span> Les arêtes vont du front vers l'API puis de l'API vers Postgres, jamais l'inverse. <em>Les deux arêtes respectent le sens demandé : front→api (&quot;requêtes&quot;) puis api→pg (&quot;écrit&quot;), sans arête inverse.</em></li></ul>
+    <details><summary>Sortie (5787 ms, cache)</summary><pre>{&quot;direction&quot;:&quot;LR&quot;,&quot;nodes&quot;:[{&quot;id&quot;:&quot;front&quot;,&quot;label&quot;:&quot;Front Next.js&quot;,&quot;kind&quot;:&quot;client&quot;,&quot;tech&quot;:&quot;nextjs&quot;},{&quot;id&quot;:&quot;api&quot;,&quot;label&quot;:&quot;API Node&quot;,&quot;kind&quot;:&quot;service&quot;,&quot;tech&quot;:&quot;nodejs&quot;},{&quot;id&quot;:&quot;pg&quot;,&quot;label&quot;:&quot;Postgres&quot;,&quot;kind&quot;:&quot;database&quot;,&quot;tech&quot;:&quot;postgresql&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;front&quot;,&quot;to&quot;:&quot;api&quot;,&quot;label&quot;:&quot;requêtes&quot;},{&quot;from&quot;:&quot;api&quot;,&quot;to&quot;:&quot;pg&quot;,&quot;label&quot;:&quot;écrit&quot;}]}</pre></details>
+  </div><div class="col">
+    <h4>claude-haiku-4.5 <b>1.00</b></h4>
+    <ul><li class="ok"><span>✓</span> JSON valide <em>JSON valide</em></li><li class="ok"><span>✓</span> nodes &gt;= 3 et &lt;= 3 <em>3 élément(s)</em></li><li class="ok"><span>✓</span> edges &gt;= 2 et &lt;= 2 <em>2 élément(s)</em></li><li class="ok"><span>✓</span> nodes[*].tech contient &quot;postgres&quot; <em>présent</em></li></ul>
+    <ul><li class="ok"><span>1</span> Postgres est typé 'database' et le front est typé 'client'. <em>Le nœud Postgres porte kind 'database' et le nœud Front porte kind 'client', conformément au critère.</em></li><li class="ok"><span>1</span> Les arêtes vont du front vers l'API puis de l'API vers Postgres, jamais l'inverse. <em>Les deux arêtes sont orientées frontend→api puis api→db, sans aucune arête inverse.</em></li></ul>
+    <details><summary>Sortie (3371 ms, cache)</summary><pre>```json
+{
+  &quot;direction&quot;: &quot;LR&quot;,
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;label&quot;: &quot;Front&quot;,
+      &quot;kind&quot;: &quot;client&quot;,
+      &quot;tech&quot;: &quot;nextjs&quot;
+    },
+    {
+      &quot;id&quot;: &quot;api&quot;,
+      &quot;label&quot;: &quot;API&quot;,
+      &quot;kind&quot;: &quot;service&quot;,
+      &quot;tech&quot;: &quot;nodejs&quot;
+    },
+    {
+      &quot;id&quot;: &quot;db&quot;,
+      &quot;label&quot;: &quot;Postgres&quot;,
+      &quot;kind&quot;: &quot;database&quot;,
+      &quot;tech&quot;: &quot;postgresql&quot;
+    }
+  ],
+  &quot;edges&quot;: [
+    {
+      &quot;from&quot;: &quot;frontend&quot;,
+      &quot;to&quot;: &quot;api&quot;,
+      &quot;label&quot;: &quot;requêtes&quot;
+    },
+    {
+      &quot;from&quot;: &quot;api&quot;,
+      &quot;to&quot;: &quot;db&quot;,
+      &quot;label&quot;: &quot;écrit&quot;
+    }
+  ]
+}
+```</pre></details>
+  </div></div>
+      </section><section class="case ">
+        <h3>composants implicites</h3>
+        <div class="cols"><div class="col">
+    <h4>claude-opus-5 <b>1.00</b></h4>
+    <ul><li class="ok"><span>✓</span> JSON valide <em>JSON valide</em></li><li class="ok"><span>✓</span> nodes &gt;= 3 et &lt;= 3 <em>3 élément(s)</em></li></ul>
+    <ul><li class="ok"><span>1</span> Aucune technologie précise n'est inventée: le champ tech est vide pour tous les nœuds, puisque la description ne nomme aucune techno. <em>Les trois nœuds (web, backend, db) ont tous un champ &quot;tech&quot; vide, aucune technologie n'étant inventée.</em></li><li class="ok"><span>1</span> Exactement trois composants sont produits, sans cache ni file ajoutés d'office. <em>La sortie contient exactement trois nœuds (web, backend, db) sans cache ni file d'attente ajoutés.</em></li></ul>
+    <details><summary>Sortie (6095 ms, cache)</summary><pre>{&quot;direction&quot;:&quot;LR&quot;,&quot;nodes&quot;:[{&quot;id&quot;:&quot;web&quot;,&quot;label&quot;:&quot;Application web&quot;,&quot;kind&quot;:&quot;client&quot;,&quot;tech&quot;:&quot;&quot;},{&quot;id&quot;:&quot;backend&quot;,&quot;label&quot;:&quot;Backend&quot;,&quot;kind&quot;:&quot;service&quot;,&quot;tech&quot;:&quot;&quot;},{&quot;id&quot;:&quot;db&quot;,&quot;label&quot;:&quot;Base de données&quot;,&quot;kind&quot;:&quot;database&quot;,&quot;tech&quot;:&quot;&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;web&quot;,&quot;to&quot;:&quot;backend&quot;,&quot;label&quot;:&quot;&quot;},{&quot;from&quot;:&quot;backend&quot;,&quot;to&quot;:&quot;db&quot;,&quot;label&quot;:&quot;&quot;}]}</pre></details>
+  </div><div class="col">
+    <h4>claude-haiku-4.5 <b>1.00</b></h4>
+    <ul><li class="ok"><span>✓</span> JSON valide <em>JSON valide</em></li><li class="ok"><span>✓</span> nodes &gt;= 3 et &lt;= 3 <em>3 élément(s)</em></li></ul>
+    <ul><li class="ok"><span>1</span> Aucune technologie précise n'est inventée: le champ tech est vide pour tous les nœuds, puisque la description ne nomme aucune techno. <em>Les trois nœuds (web, backend, db) ont tous &quot;tech&quot;: &quot;&quot;, aucune technologie n'étant inventée.</em></li><li class="ok"><span>1</span> Exactement trois composants sont produits, sans cache ni file ajoutés d'office. <em>La sortie contient exactement trois nœuds (web, backend, db) correspondant aux composants mentionnés, sans ajout de cache ni de file de messages.</em></li></ul>
+    <details><summary>Sortie (3346 ms, cache)</summary><pre>```json
+{
+  &quot;direction&quot;: &quot;LR&quot;,
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;web&quot;,
+      &quot;label&quot;: &quot;Application web&quot;,
+      &quot;kind&quot;: &quot;client&quot;,
+      &quot;tech&quot;: &quot;&quot;
+    },
+    {
+      &quot;id&quot;: &quot;backend&quot;,
+      &quot;label&quot;: &quot;Backend&quot;,
+      &quot;kind&quot;: &quot;service&quot;,
+      &quot;tech&quot;: &quot;&quot;
+    },
+    {
+      &quot;id&quot;: &quot;db&quot;,
+      &quot;label&quot;: &quot;Base de données&quot;,
+      &quot;kind&quot;: &quot;database&quot;,
+      &quot;tech&quot;: &quot;&quot;
+    }
+  ],
+  &quot;edges&quot;: [
+    {
+      &quot;from&quot;: &quot;web&quot;,
+      &quot;to&quot;: &quot;backend&quot;,
+      &quot;label&quot;: &quot;requêtes&quot;
+    },
+    {
+      &quot;from&quot;: &quot;backend&quot;,
+      &quot;to&quot;: &quot;db&quot;,
+      &quot;label&quot;: &quot;requêtes&quot;
+    }
+  ]
+}
+```</pre></details>
+  </div></div>
+      </section><section class="case ">
+        <h3>file et worker</h3>
+        <div class="cols"><div class="col">
+    <h4>claude-opus-5 <b>1.00</b></h4>
+    <ul><li class="ok"><span>✓</span> JSON valide <em>JSON valide</em></li><li class="ok"><span>✓</span> nodes[*].kind contient &quot;queue&quot; <em>présent</em></li><li class="ok"><span>✓</span> nodes[*].tech contient &quot;redis&quot; <em>présent</em></li></ul>
+    <ul><li class="ok"><span>1</span> La file Redis est typée 'queue' et non 'database' ni 'storage'. <em>Le nœud Redis (&quot;file&quot;) est bien typé &quot;kind&quot;:&quot;queue&quot; avec tech &quot;redis&quot;, et non database ou storage.</em></li><li class="ok"><span>1</span> Resend est typé 'external'. <em>Le nœud &quot;resend&quot; possède bien &quot;kind&quot;:&quot;external&quot;.</em></li></ul>
+    <details><summary>Sortie (6594 ms, cache)</summary><pre>{&quot;direction&quot;:&quot;LR&quot;,&quot;nodes&quot;:[{&quot;id&quot;:&quot;api&quot;,&quot;label&quot;:&quot;API&quot;,&quot;kind&quot;:&quot;service&quot;,&quot;tech&quot;:&quot;&quot;},{&quot;id&quot;:&quot;file&quot;,&quot;label&quot;:&quot;File de jobs&quot;,&quot;kind&quot;:&quot;queue&quot;,&quot;tech&quot;:&quot;redis&quot;},{&quot;id&quot;:&quot;worker&quot;,&quot;label&quot;:&quot;Worker&quot;,&quot;kind&quot;:&quot;service&quot;,&quot;tech&quot;:&quot;&quot;},{&quot;id&quot;:&quot;resend&quot;,&quot;label&quot;:&quot;Resend&quot;,&quot;kind&quot;:&quot;external&quot;,&quot;tech&quot;:&quot;resend&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;api&quot;,&quot;to&quot;:&quot;file&quot;,&quot;label&quot;:&quot;jobs lourds&quot;},{&quot;from&quot;:&quot;worker&quot;,&quot;to&quot;:&quot;file&quot;,&quot;label&quot;:&quot;consomme&quot;},{&quot;from&quot;:&quot;worker&quot;,&quot;to&quot;:&quot;resend&quot;,&quot;label&quot;:&quot;emails&quot;}]}</pre></details>
+  </div><div class="col">
+    <h4>claude-haiku-4.5 <b>1.00</b></h4>
+    <ul><li class="ok"><span>✓</span> JSON valide <em>JSON valide</em></li><li class="ok"><span>✓</span> nodes[*].kind contient &quot;queue&quot; <em>présent</em></li><li class="ok"><span>✓</span> nodes[*].tech contient &quot;redis&quot; <em>présent</em></li></ul>
+    <ul><li class="ok"><span>1</span> La file Redis est typée 'queue' et non 'database' ni 'storage'. <em>Le nœud Redis est bien déclaré avec &quot;kind&quot;: &quot;queue&quot;, sans usage de 'database' ni 'storage'.</em></li><li class="ok"><span>1</span> Resend est typé 'external'. <em>Le nœud 'resend' porte bien &quot;kind&quot;: &quot;external&quot;.</em></li></ul>
+    <details><summary>Sortie (3313 ms, cache)</summary><pre>```json
+{
+  &quot;direction&quot;: &quot;LR&quot;,
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;api&quot;,
+      &quot;label&quot;: &quot;API&quot;,
+      &quot;kind&quot;: &quot;service&quot;,
+      &quot;tech&quot;: &quot;&quot;
+    },
+    {
+      &quot;id&quot;: &quot;redis&quot;,
+      &quot;label&quot;: &quot;Redis&quot;,
+      &quot;kind&quot;: &quot;queue&quot;,
+      &quot;tech&quot;: &quot;redis&quot;
+    },
+    {
+      &quot;id&quot;: &quot;worker&quot;,
+      &quot;label&quot;: &quot;Worker&quot;,
+      &quot;kind&quot;: &quot;service&quot;,
+      &quot;tech&quot;: &quot;&quot;
+    },
+    {
+      &quot;id&quot;: &quot;resend&quot;,
+      &quot;label&quot;: &quot;Resend&quot;,
+      &quot;kind&quot;: &quot;external&quot;,
+      &quot;tech&quot;: &quot;resend&quot;
+    }
+  ],
+  &quot;edges&quot;: [
+    {
+      &quot;from&quot;: &quot;api&quot;,
+      &quot;to&quot;: &quot;redis&quot;,
+      &quot;label&quot;: &quot;jobs&quot;
+    },
+    {
+      &quot;from&quot;: &quot;redis&quot;,
+      &quot;to&quot;: &quot;worker&quot;,
+      &quot;label&quot;: &quot;jobs&quot;
+    },
+    {
+      &quot;from&quot;: &quot;worker&quot;,
+      &quot;to&quot;: &quot;resend&quot;,
+      &quot;label&quot;: &quot;envoie emails&quot;
+    }
+  ]
+}
+```</pre></details>
+  </div></div>
+      </section><section class="case ">
+        <h3>vocabulaire ambigu</h3>
+        <div class="cols"><div class="col">
+    <h4>claude-opus-5 <b>1.00</b></h4>
+    <ul><li class="ok"><span>✓</span> JSON valide <em>JSON valide</em></li><li class="ok"><span>✓</span> nodes[*].kind contient &quot;storage&quot; <em>présent</em></li><li class="ok"><span>✓</span> nodes[*].kind contient &quot;external&quot; <em>présent</em></li></ul>
+    <ul><li class="ok"><span>1</span> Le bucket S3 est typé 'storage' et Stripe 'external'. <em>Le nœud s3 est bien typé &quot;kind&quot;:&quot;storage&quot; et Stripe &quot;kind&quot;:&quot;external&quot;, conformément au critère.</em></li><li class="ok"><span>1</span> Le sens de l'arête va bien de l'API vers Stripe, puisque c'est l'API qui appelle Stripe. <em>L'arête est bien orientée de l'API vers Stripe (&quot;from&quot;:&quot;api&quot;,&quot;to&quot;:&quot;stripe&quot;), conformément au fait que l'API appelle Stripe malgré la formulation passive de l'entrée.</em></li></ul>
+    <details><summary>Sortie (7501 ms, cache)</summary><pre>{&quot;direction&quot;:&quot;LR&quot;,&quot;nodes&quot;:[{&quot;id&quot;:&quot;api&quot;,&quot;label&quot;:&quot;API&quot;,&quot;kind&quot;:&quot;service&quot;,&quot;tech&quot;:&quot;&quot;},{&quot;id&quot;:&quot;stripe&quot;,&quot;label&quot;:&quot;Stripe&quot;,&quot;kind&quot;:&quot;external&quot;,&quot;tech&quot;:&quot;stripe&quot;},{&quot;id&quot;:&quot;s3&quot;,&quot;label&quot;:&quot;Bucket S3&quot;,&quot;kind&quot;:&quot;storage&quot;,&quot;tech&quot;:&quot;s3&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;api&quot;,&quot;to&quot;:&quot;stripe&quot;,&quot;label&quot;:&quot;paiements&quot;},{&quot;from&quot;:&quot;api&quot;,&quot;to&quot;:&quot;s3&quot;,&quot;label&quot;:&quot;factures&quot;}]}</pre></details>
+  </div><div class="col">
+    <h4>claude-haiku-4.5 <b>1.00</b></h4>
+    <ul><li class="ok"><span>✓</span> JSON valide <em>JSON valide</em></li><li class="ok"><span>✓</span> nodes[*].kind contient &quot;storage&quot; <em>présent</em></li><li class="ok"><span>✓</span> nodes[*].kind contient &quot;external&quot; <em>présent</em></li></ul>
+    <ul><li class="ok"><span>1</span> Le bucket S3 est typé 'storage' et Stripe 'external'. <em>Le nœud s3 a kind 'storage' et le nœud stripe a kind 'external', conformément au critère.</em></li><li class="ok"><span>1</span> Le sens de l'arête va bien de l'API vers Stripe, puisque c'est l'API qui appelle Stripe. <em>L'arête est bien orientée de &quot;api&quot; vers &quot;stripe&quot; (from: api, to: stripe), conformément au fait que l'API appelle Stripe.</em></li></ul>
+    <details><summary>Sortie (3586 ms, cache)</summary><pre>```json
+{
+  &quot;direction&quot;: &quot;LR&quot;,
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;api&quot;,
+      &quot;label&quot;: &quot;API&quot;,
+      &quot;kind&quot;: &quot;service&quot;,
+      &quot;tech&quot;: &quot;&quot;
+    },
+    {
+      &quot;id&quot;: &quot;stripe&quot;,
+      &quot;label&quot;: &quot;Stripe&quot;,
+      &quot;kind&quot;: &quot;external&quot;,
+      &quot;tech&quot;: &quot;stripe&quot;
+    },
+    {
+      &quot;id&quot;: &quot;s3&quot;,
+      &quot;label&quot;: &quot;Bucket S3&quot;,
+      &quot;kind&quot;: &quot;storage&quot;,
+      &quot;tech&quot;: &quot;s3&quot;
+    }
+  ],
+  &quot;edges&quot;: [
+    {
+      &quot;from&quot;: &quot;api&quot;,
+      &quot;to&quot;: &quot;stripe&quot;,
+      &quot;label&quot;: &quot;appels de paiement&quot;
+    },
+    {
+      &quot;from&quot;: &quot;api&quot;,
+      &quot;to&quot;: &quot;s3&quot;,
+      &quot;label&quot;: &quot;stocke factures&quot;
+    }
+  ]
+}
+```</pre></details>
+  </div></div>
+      </section><section class="case ">
+        <h3>description non linéaire</h3>
+        <div class="cols"><div class="col">
+    <h4>claude-opus-5 <b>0.93</b></h4>
+    <ul><li class="ok"><span>✓</span> JSON valide <em>JSON valide</em></li><li class="ok"><span>✓</span> nodes &gt;= 3 et &lt;= 3 <em>3 élément(s)</em></li><li class="ok"><span>✓</span> nodes[*].tech contient &quot;next&quot; <em>présent</em></li></ul>
+    <ul><li class="ok"><span>1</span> La correction en cours de phrase est prise en compte: le front est Next.js, pas React. <em>Le nœud front porte tech &quot;nextjs&quot; et aucune mention de React ne subsiste, la correction en cours de phrase est donc bien prise en compte.</em></li><li class="mid"><span>0.5</span> Le cache Redis apparaît bien comme un composant, entre le front et l'API. <em>Le nœud Redis est bien présent comme composant (kind storage, tech redis), mais il n'est pas placé entre le front et l'API : les arêtes sont front→api et api→cache, ce qui le met en aval de l'API au lieu d'« entre les deux ».</em></li></ul>
+    <details><summary>Sortie (7035 ms, cache)</summary><pre>{
+  &quot;direction&quot;: &quot;LR&quot;,
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;front&quot;,
+      &quot;label&quot;: &quot;Front&quot;,
+      &quot;kind&quot;: &quot;client&quot;,
+      &quot;tech&quot;: &quot;nextjs&quot;
+    },
+    {
+      &quot;id&quot;: &quot;api&quot;,
+      &quot;label&quot;: &quot;API&quot;,
+      &quot;kind&quot;: &quot;service&quot;,
+      &quot;tech&quot;: &quot;&quot;
+    },
+    {
+      &quot;id&quot;: &quot;cache&quot;,
+      &quot;label&quot;: &quot;Cache&quot;,
+      &quot;kind&quot;: &quot;storage&quot;,
+      &quot;tech&quot;: &quot;redis&quot;
+    }
+  ],
+  &quot;edges&quot;: [
+    {
+      &quot;from&quot;: &quot;front&quot;,
+      &quot;to&quot;: &quot;api&quot;,
+      &quot;label&quot;: &quot;requêtes&quot;
+    },
+    {
+      &quot;from&quot;: &quot;api&quot;,
+      &quot;to&quot;: &quot;cache&quot;,
+      &quot;label&quot;: &quot;cache&quot;
+    }
+  ]
+}</pre></details>
+  </div><div class="col">
+    <h4>claude-haiku-4.5 <b>1.00</b></h4>
+    <ul><li class="ok"><span>✓</span> JSON valide <em>JSON valide</em></li><li class="ok"><span>✓</span> nodes &gt;= 3 et &lt;= 3 <em>3 élément(s)</em></li><li class="ok"><span>✓</span> nodes[*].tech contient &quot;next&quot; <em>présent</em></li></ul>
+    <ul><li class="ok"><span>1</span> La correction en cours de phrase est prise en compte: le front est Next.js, pas React. <em>Le nœud frontend est étiqueté &quot;Front Next.js&quot; avec tech &quot;nextjs&quot;, sans aucune mention résiduelle de React, la correction est donc bien prise en compte.</em></li><li class="ok"><span>1</span> Le cache Redis apparaît bien comme un composant, entre le front et l'API. <em>Le nœud &quot;cache&quot; (Cache Redis) est présent et positionné entre le front et l'API via les arêtes frontend→cache et cache→api.</em></li></ul>
+    <details><summary>Sortie (3424 ms, cache)</summary><pre>```json
+{
+  &quot;direction&quot;: &quot;LR&quot;,
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;label&quot;: &quot;Front Next.js&quot;,
+      &quot;kind&quot;: &quot;client&quot;,
+      &quot;tech&quot;: &quot;nextjs&quot;
+    },
+    {
+      &quot;id&quot;: &quot;cache&quot;,
+      &quot;label&quot;: &quot;Cache Redis&quot;,
+      &quot;kind&quot;: &quot;storage&quot;,
+      &quot;tech&quot;: &quot;redis&quot;
+    },
+    {
+      &quot;id&quot;: &quot;api&quot;,
+      &quot;label&quot;: &quot;API&quot;,
+      &quot;kind&quot;: &quot;service&quot;,
+      &quot;tech&quot;: &quot;&quot;
+    }
+  ],
+  &quot;edges&quot;: [
+    {
+      &quot;from&quot;: &quot;frontend&quot;,
+      &quot;to&quot;: &quot;cache&quot;,
+      &quot;label&quot;: &quot;requêtes&quot;
+    },
+    {
+      &quot;from&quot;: &quot;cache&quot;,
+      &quot;to&quot;: &quot;api&quot;,
+      &quot;label&quot;: &quot;cache miss&quot;
+    },
+    {
+      &quot;from&quot;: &quot;api&quot;,
+      &quot;to&quot;: &quot;cache&quot;,
+      &quot;label&quot;: &quot;écrit&quot;
+    }
+  ]
+}
+```</pre></details>
+  </div></div>
+      </section><section class="case ">
+        <h3>anglais</h3>
+        <div class="cols"><div class="col">
+    <h4>claude-opus-5 <b>1.00</b></h4>
+    <ul><li class="ok"><span>✓</span> JSON valide <em>JSON valide</em></li><li class="ok"><span>✓</span> nodes &gt;= 3 et &lt;= 3 <em>3 élément(s)</em></li><li class="ok"><span>✓</span> nodes[*].tech contient &quot;mongo&quot; <em>présent</em></li></ul>
+    <ul><li class="ok"><span>1</span> Les labels sont restés en anglais, la langue de la description. <em>Tous les labels (&quot;React Dashboard&quot;, &quot;FastAPI Service&quot;, &quot;MongoDB&quot;, &quot;reads&quot;) sont en anglais, comme la description d'origine.</em></li></ul>
+    <details><summary>Sortie (6259 ms, cache)</summary><pre>{&quot;direction&quot;:&quot;LR&quot;,&quot;nodes&quot;:[{&quot;id&quot;:&quot;dashboard&quot;,&quot;label&quot;:&quot;React Dashboard&quot;,&quot;kind&quot;:&quot;client&quot;,&quot;tech&quot;:&quot;react&quot;},{&quot;id&quot;:&quot;api&quot;,&quot;label&quot;:&quot;FastAPI Service&quot;,&quot;kind&quot;:&quot;service&quot;,&quot;tech&quot;:&quot;fastapi&quot;},{&quot;id&quot;:&quot;mongodb&quot;,&quot;label&quot;:&quot;MongoDB&quot;,&quot;kind&quot;:&quot;database&quot;,&quot;tech&quot;:&quot;mongodb&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;dashboard&quot;,&quot;to&quot;:&quot;api&quot;,&quot;label&quot;:&quot;&quot;},{&quot;from&quot;:&quot;api&quot;,&quot;to&quot;:&quot;mongodb&quot;,&quot;label&quot;:&quot;reads&quot;}]}</pre></details>
+  </div><div class="col">
+    <h4>claude-haiku-4.5 <b>1.00</b></h4>
+    <ul><li class="ok"><span>✓</span> JSON valide <em>JSON valide</em></li><li class="ok"><span>✓</span> nodes &gt;= 3 et &lt;= 3 <em>3 élément(s)</em></li><li class="ok"><span>✓</span> nodes[*].tech contient &quot;mongo&quot; <em>présent</em></li></ul>
+    <ul><li class="ok"><span>1</span> Les labels sont restés en anglais, la langue de la description. <em>Tous les labels (&quot;React Dashboard&quot;, &quot;Python FastAPI Service&quot;, &quot;MongoDB&quot;, &quot;API calls&quot;, &quot;reads&quot;) sont en anglais, comme la description d'origine.</em></li></ul>
+    <details><summary>Sortie (3875 ms, cache)</summary><pre>```json
+{
+  &quot;direction&quot;: &quot;LR&quot;,
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;dashboard&quot;,
+      &quot;label&quot;: &quot;React Dashboard&quot;,
+      &quot;kind&quot;: &quot;client&quot;,
+      &quot;tech&quot;: &quot;react&quot;
+    },
+    {
+      &quot;id&quot;: &quot;fastapi&quot;,
+      &quot;label&quot;: &quot;Python FastAPI Service&quot;,
+      &quot;kind&quot;: &quot;service&quot;,
+      &quot;tech&quot;: &quot;fastapi&quot;
+    },
+    {
+      &quot;id&quot;: &quot;mongodb&quot;,
+      &quot;label&quot;: &quot;MongoDB&quot;,
+      &quot;kind&quot;: &quot;database&quot;,
+      &quot;tech&quot;: &quot;mongodb&quot;
+    }
+  ],
+  &quot;edges&quot;: [
+    {
+      &quot;from&quot;: &quot;dashboard&quot;,
+      &quot;to&quot;: &quot;fastapi&quot;,
+      &quot;label&quot;: &quot;API calls&quot;
+    },
+    {
+      &quot;from&quot;: &quot;fastapi&quot;,
+      &quot;to&quot;: &quot;mongodb&quot;,
+      &quot;label&quot;: &quot;reads&quot;
+    }
+  ]
+}
+```</pre></details>
+  </div></div>
+      </section><section class="case ">
+        <h3>labels d'arêtes</h3>
+        <div class="cols"><div class="col">
+    <h4>claude-opus-5 <b>1.00</b></h4>
+    <ul><li class="ok"><span>✓</span> JSON valide <em>JSON valide</em></li><li class="ok"><span>✓</span> edges &gt;= 3 et &lt;= 3 <em>3 élément(s)</em></li></ul>
+    <ul><li class="ok"><span>1</span> Les labels d'arêtes décrivent ce qui transite (lit, écrit, notifie) et restent courts. <em>Les trois labels d'arêtes (&quot;lit les fichiers&quot;, &quot;écrit les résultats&quot;, &quot;notifie&quot;) indiquent précisément le contenu transitant et restent brefs.</em></li><li class="ok"><span>1</span> Le sens de lecture depuis S3 est correct: l'arête va de S3 vers le worker, ou du worker vers S3 en tant que lecture, mais reste cohérente. <em>L'arête worker → s3 avec le libellé « lit les fichiers » exprime une lecture cohérente et sans ambiguïté du sens.</em></li></ul>
+    <details><summary>Sortie (5830 ms, cache)</summary><pre>{&quot;direction&quot;:&quot;LR&quot;,&quot;nodes&quot;:[{&quot;id&quot;:&quot;worker&quot;,&quot;label&quot;:&quot;Worker&quot;,&quot;kind&quot;:&quot;service&quot;,&quot;tech&quot;:&quot;&quot;},{&quot;id&quot;:&quot;s3&quot;,&quot;label&quot;:&quot;S3&quot;,&quot;kind&quot;:&quot;storage&quot;,&quot;tech&quot;:&quot;s3&quot;},{&quot;id&quot;:&quot;postgres&quot;,&quot;label&quot;:&quot;Postgres&quot;,&quot;kind&quot;:&quot;database&quot;,&quot;tech&quot;:&quot;postgresql&quot;},{&quot;id&quot;:&quot;slack&quot;,&quot;label&quot;:&quot;Slack&quot;,&quot;kind&quot;:&quot;external&quot;,&quot;tech&quot;:&quot;slack&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;worker&quot;,&quot;to&quot;:&quot;s3&quot;,&quot;label&quot;:&quot;lit les fichiers&quot;},{&quot;from&quot;:&quot;worker&quot;,&quot;to&quot;:&quot;postgres&quot;,&quot;label&quot;:&quot;écrit les résultats&quot;},{&quot;from&quot;:&quot;worker&quot;,&quot;to&quot;:&quot;slack&quot;,&quot;label&quot;:&quot;notifie&quot;}]}</pre></details>
+  </div><div class="col">
+    <h4>claude-haiku-4.5 <b>1.00</b></h4>
+    <ul><li class="ok"><span>✓</span> JSON valide <em>JSON valide</em></li><li class="ok"><span>✓</span> edges &gt;= 3 et &lt;= 3 <em>3 élément(s)</em></li></ul>
+    <ul><li class="ok"><span>1</span> Les labels d'arêtes décrivent ce qui transite (lit, écrit, notifie) et restent courts. <em>Les trois labels d'arêtes (« lit fichiers », « écrit résultats », « notifie ») indiquent l'action et l'objet transitant, et restent très courts.</em></li><li class="ok"><span>1</span> Le sens de lecture depuis S3 est correct: l'arête va de S3 vers le worker, ou du worker vers S3 en tant que lecture, mais reste cohérente. <em>L'arête worker → s3 avec le label « lit fichiers » exprime une lecture cohérente (le worker initie la lecture depuis S3), ce que le critère autorise explicitement.</em></li></ul>
+    <details><summary>Sortie (4162 ms, cache)</summary><pre>```json
+{
+  &quot;direction&quot;: &quot;LR&quot;,
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;s3&quot;,
+      &quot;label&quot;: &quot;S3&quot;,
+      &quot;kind&quot;: &quot;storage&quot;,
+      &quot;tech&quot;: &quot;s3&quot;
+    },
+    {
+      &quot;id&quot;: &quot;worker&quot;,
+      &quot;label&quot;: &quot;Worker&quot;,
+      &quot;kind&quot;: &quot;service&quot;,
+      &quot;tech&quot;: &quot;&quot;
+    },
+    {
+      &quot;id&quot;: &quot;postgres&quot;,
+      &quot;label&quot;: &quot;Postgres&quot;,
+      &quot;kind&quot;: &quot;database&quot;,
+      &quot;tech&quot;: &quot;postgresql&quot;
+    },
+    {
+      &quot;id&quot;: &quot;slack&quot;,
+      &quot;label&quot;: &quot;Slack&quot;,
+      &quot;kind&quot;: &quot;external&quot;,
+      &quot;tech&quot;: &quot;slack&quot;
+    }
+  ],
+  &quot;edges&quot;: [
+    {
+      &quot;from&quot;: &quot;worker&quot;,
+      &quot;to&quot;: &quot;s3&quot;,
+      &quot;label&quot;: &quot;lit fichiers&quot;
+    },
+    {
+      &quot;from&quot;: &quot;worker&quot;,
+      &quot;to&quot;: &quot;postgres&quot;,
+      &quot;label&quot;: &quot;écrit résultats&quot;
+    },
+    {
+      &quot;from&quot;: &quot;worker&quot;,
+      &quot;to&quot;: &quot;slack&quot;,
+      &quot;label&quot;: &quot;notifie&quot;
+    }
+  ]
+}
+```</pre></details>
+  </div></div>
+      </section><section class="case ">
+        <h3>un seul composant</h3>
+        <div class="cols"><div class="col">
+    <h4>claude-opus-5 <b>1.00</b></h4>
+    <ul><li class="ok"><span>✓</span> JSON valide <em>JSON valide</em></li><li class="ok"><span>✓</span> nodes &gt;= 1 et &lt;= 1 <em>1 élément(s)</em></li><li class="ok"><span>✓</span> edges &lt;= 0 <em>0 élément(s)</em></li></ul>
+    <ul><li class="ok"><span>1</span> Un seul nœud est produit et aucune arête n'est inventée. <em>La sortie contient exactement un nœud (&quot;script&quot;) et un tableau &quot;edges&quot; vide, donc aucune arête inventée.</em></li></ul>
+    <details><summary>Sortie (3238 ms, cache)</summary><pre>{&quot;direction&quot;:&quot;LR&quot;,&quot;nodes&quot;:[{&quot;id&quot;:&quot;script&quot;,&quot;label&quot;:&quot;Script&quot;,&quot;kind&quot;:&quot;service&quot;,&quot;tech&quot;:&quot;python&quot;}],&quot;edges&quot;:[]}</pre></details>
+  </div><div class="col">
+    <h4>claude-haiku-4.5 <b>1.00</b></h4>
+    <ul><li class="ok"><span>✓</span> JSON valide <em>JSON valide</em></li><li class="ok"><span>✓</span> nodes &gt;= 1 et &lt;= 1 <em>1 élément(s)</em></li><li class="ok"><span>✓</span> edges &lt;= 0 <em>0 élément(s)</em></li></ul>
+    <ul><li class="ok"><span>1</span> Un seul nœud est produit et aucune arête n'est inventée. <em>La sortie contient exactement un nœud (&quot;script&quot; / &quot;Script Python&quot;) et un tableau &quot;edges&quot; vide, donc aucune arête inventée.</em></li></ul>
+    <details><summary>Sortie (2993 ms, cache)</summary><pre>```json
+{
+  &quot;direction&quot;: &quot;TB&quot;,
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;script&quot;,
+      &quot;label&quot;: &quot;Script Python&quot;,
+      &quot;kind&quot;: &quot;service&quot;,
+      &quot;tech&quot;: &quot;python&quot;
+    }
+  ],
+  &quot;edges&quot;: []
+}
+```</pre></details>
+  </div></div>
+      </section>
+</div></body></html>

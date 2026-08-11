@@ -1,0 +1,1 @@
+{"text":"{\"score\": 1, \"reason\": \"L'arête worker→s3 avec le label \\\"lit fichiers\\\" exprime une lecture cohérente du worker vers S3, ce qui est explicitement admis par le critère.\"}","ms":4354}

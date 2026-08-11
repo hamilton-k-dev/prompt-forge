@@ -1,0 +1,1 @@
+{"text":"{\"score\": 0.5, \"reason\": \"Le nœud Redis est bien présent comme composant (kind storage, tech redis), mais il n'est pas placé entre le front et l'API : les arêtes sont front→api et api→cache, ce qui le met en aval de l'API au lieu d'« entre les deux ».\"}","ms":8314}

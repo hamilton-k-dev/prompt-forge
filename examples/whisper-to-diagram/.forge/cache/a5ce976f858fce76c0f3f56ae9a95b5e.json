@@ -1,0 +1,1 @@
+{"text":"{\"score\": 1, \"reason\": \"L'arête est bien orientée de l'API vers Stripe (\\\"from\\\":\\\"api\\\",\\\"to\\\":\\\"stripe\\\"), conformément au fait que l'API appelle Stripe malgré la formulation passive de l'entrée.\"}","ms":10357}

@@ -1,0 +1,1 @@
+{"text":"{\"score\": 1, \"reason\": \"Le nœud Redis est bien déclaré avec \\\"kind\\\": \\\"queue\\\", sans usage de 'database' ni 'storage'.\"}","ms":3972}

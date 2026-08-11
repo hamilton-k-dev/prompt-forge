@@ -1,0 +1,1 @@
+{"text":"{\"score\":0.5,\"reason\":\"Le cache Redis est bien présent comme nœud, mais il n'est pas placé entre le front et l'API : les arêtes sont front→api et api→redis, ce qui le met en aval de l'API au lieu d'intercepter le flux front–API.\"}","ms":10429}

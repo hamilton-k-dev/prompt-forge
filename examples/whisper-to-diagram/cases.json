@@ -1,0 +1,103 @@
+[
+  {
+    "name": "architecture simple",
+    "input": "Le front Next.js tape sur une API Node, l'API écrit dans Postgres.",
+    "assert": [
+      { "type": "json_valid" },
+      { "type": "json_length", "path": "nodes", "min": 3, "max": 3 },
+      { "type": "json_length", "path": "edges", "min": 2, "max": 2 },
+      { "type": "json_path_contains", "path": "nodes[*].tech", "value": "postgres" }
+    ],
+    "judge": [
+      { "criterion": "Postgres est typé 'database' et le front est typé 'client'." },
+      { "criterion": "Les arêtes vont du front vers l'API puis de l'API vers Postgres, jamais l'inverse." }
+    ]
+  },
+  {
+    "name": "composants implicites",
+    "input": "On a une application web classique avec un backend et une base de données.",
+    "assert": [
+      { "type": "json_valid" },
+      { "type": "json_length", "path": "nodes", "min": 3, "max": 3 }
+    ],
+    "judge": [
+      { "criterion": "Aucune technologie précise n'est inventée: le champ tech est vide pour tous les nœuds, puisque la description ne nomme aucune techno.", "weight": 2 },
+      { "criterion": "Exactement trois composants sont produits, sans cache ni file ajoutés d'office." }
+    ]
+  },
+  {
+    "name": "file et worker",
+    "input": "L'API pousse les jobs lourds dans une file Redis, un worker consomme la file et envoie les emails via Resend.",
+    "assert": [
+      { "type": "json_valid" },
+      { "type": "json_path_contains", "path": "nodes[*].kind", "value": "queue" },
+      { "type": "json_path_contains", "path": "nodes[*].tech", "value": "redis" }
+    ],
+    "judge": [
+      { "criterion": "La file Redis est typée 'queue' et non 'database' ni 'storage'.", "weight": 2 },
+      { "criterion": "Resend est typé 'external'." }
+    ]
+  },
+  {
+    "name": "vocabulaire ambigu",
+    "input": "Le service de paiement Stripe reçoit les appels de notre API, et on garde les factures dans un bucket S3.",
+    "assert": [
+      { "type": "json_valid" },
+      { "type": "json_path_contains", "path": "nodes[*].kind", "value": "storage" },
+      { "type": "json_path_contains", "path": "nodes[*].kind", "value": "external" }
+    ],
+    "judge": [
+      { "criterion": "Le bucket S3 est typé 'storage' et Stripe 'external'." },
+      { "criterion": "Le sens de l'arête va bien de l'API vers Stripe, puisque c'est l'API qui appelle Stripe." }
+    ]
+  },
+  {
+    "name": "description non linéaire",
+    "input": "Alors t'as le front… enfin le front React, non pardon Next.js, qui parle à une API. Ah et j'oubliais, y'a aussi un cache Redis entre les deux.",
+    "assert": [
+      { "type": "json_valid" },
+      { "type": "json_length", "path": "nodes", "min": 3, "max": 3 },
+      { "type": "json_path_contains", "path": "nodes[*].tech", "value": "next" }
+    ],
+    "judge": [
+      { "criterion": "La correction en cours de phrase est prise en compte: le front est Next.js, pas React.", "weight": 2 },
+      { "criterion": "Le cache Redis apparaît bien comme un composant, entre le front et l'API." }
+    ]
+  },
+  {
+    "name": "anglais",
+    "input": "The React dashboard calls a Python FastAPI service which reads from MongoDB.",
+    "assert": [
+      { "type": "json_valid" },
+      { "type": "json_length", "path": "nodes", "min": 3, "max": 3 },
+      { "type": "json_path_contains", "path": "nodes[*].tech", "value": "mongo" }
+    ],
+    "judge": [
+      { "criterion": "Les labels sont restés en anglais, la langue de la description.", "weight": 2 }
+    ]
+  },
+  {
+    "name": "labels d'arêtes",
+    "input": "Le worker lit les fichiers depuis S3, les analyse, puis écrit les résultats dans Postgres et notifie Slack.",
+    "assert": [
+      { "type": "json_valid" },
+      { "type": "json_length", "path": "edges", "min": 3, "max": 3 }
+    ],
+    "judge": [
+      { "criterion": "Les labels d'arêtes décrivent ce qui transite (lit, écrit, notifie) et restent courts." },
+      { "criterion": "Le sens de lecture depuis S3 est correct: l'arête va de S3 vers le worker, ou du worker vers S3 en tant que lecture, mais reste cohérente." }
+    ]
+  },
+  {
+    "name": "un seul composant",
+    "input": "C'est juste un script Python qui tourne tout seul.",
+    "assert": [
+      { "type": "json_valid" },
+      { "type": "json_length", "path": "nodes", "min": 1, "max": 1 },
+      { "type": "json_length", "path": "edges", "max": 0 }
+    ],
+    "judge": [
+      { "criterion": "Un seul nœud est produit et aucune arête n'est inventée.", "weight": 2 }
+    ]
+  }
+]

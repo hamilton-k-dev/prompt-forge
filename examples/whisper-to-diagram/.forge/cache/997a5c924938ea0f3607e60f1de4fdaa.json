@@ -1,0 +1,1 @@
+{"text":"{\"score\": 1, \"reason\": \"L'arête {\\\"from\\\":\\\"s3\\\",\\\"to\\\":\\\"worker\\\",\\\"label\\\":\\\"lecture des fichiers\\\"} exprime un sens de lecture cohérent depuis S3 vers le worker.\"}","ms":4651}

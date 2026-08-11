@@ -1,0 +1,10 @@
+{
+  "name": "whisper-to-diagram — extraction de graphe",
+  "model": "anthropic/claude-opus-5",
+  "judgeModel": "anthropic/claude-opus-5",
+  "maxTokens": 3000,
+  "concurrency": 4,
+  "regressionThreshold": -0.1,
+  "hardWeight": 0.6,
+  "casesFile": "cases.json"
+}

@@ -1,0 +1,1 @@
+{"text":"{\"score\": 0.5, \"reason\": \"Le nœud Redis est bien présent comme composant (tech \\\"redis\\\"), mais les arêtes le placent en dépendance latérale de l'API (front→api, api→cache) et non entre le front et l'API comme demandé.\"}","ms":7374}

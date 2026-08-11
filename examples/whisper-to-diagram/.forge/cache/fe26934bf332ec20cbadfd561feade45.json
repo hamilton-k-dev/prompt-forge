@@ -1,0 +1,1 @@
+{"text":"{\"score\": 0.5, \"reason\": \"Le nœud \\\"Cache Redis\\\" est bien présent comme composant, mais il n'est pas placé entre le front et l'API : les arêtes sont front→api et api→redis, ce qui le met en dépendance de l'API plutôt qu'en interception du flux.\"}","ms":13221}

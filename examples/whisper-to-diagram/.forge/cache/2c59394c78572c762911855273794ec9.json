@@ -1,0 +1,1 @@
+{"text":"{\"score\": 1, \"reason\": \"L'arête {\\\"from\\\":\\\"s3\\\",\\\"to\\\":\\\"worker\\\",\\\"label\\\":\\\"lecture fichiers\\\"} exprime bien le flux de données de S3 vers le worker, cohérent avec une lecture.\"}","ms":12162}
